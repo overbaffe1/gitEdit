@@ -103,6 +103,7 @@ class SanitizerTest(unittest.TestCase):
             'marquee', '<center>', '<font color>', '<abbr title>', 'bgcolor',
             '==так==', 'loading="lazy"', '#gh-dark-mode-only', 'Markdown API',
             '<hr width="200%">', 'width="1200"', 'github-markdown-css',
+            'ничего не вышло за край', 'Primer', 'atlas/surfaces.md',
         ):
             self.assertIn(needle, self.block, needle)
         # The bleed probes must be live markup, not fenced samples: the parser
