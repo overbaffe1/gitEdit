@@ -46,11 +46,11 @@ class NativeLabTest(unittest.TestCase):
  def test_live_fences_match_distributed_files(self):
   b=(SRC/'readme-block.md').read_text()
   chunks=re.findall(r'^```(\w+)\n(.*?)\n```',b,re.M|re.S)
-  self.assertEqual(collections.Counter(lang for lang,_ in chunks),{'stl':2,'geojson':2,'topojson':1,'mermaid':13,'math':1})
+  self.assertEqual(collections.Counter(lang for lang,_ in chunks),{'stl':2,'geojson':2,'topojson':1,'mermaid':17,'math':1})
   for lang,filename in [('stl','orbit.stl'),('geojson','survey.geojson'),('topojson','sheets.topojson')]:self.assertEqual(next(s for l,s in chunks if l==lang)+'\n',(ART/filename).read_text())
   mer=[s+'\n' for l,s in chunks if l=='mermaid']
   self.assertEqual(mer[:5],list(g.SCHEMES.values()))
-  self.assertEqual(len(mer),13)
+  self.assertEqual(len(mer),17)
   for name,s in g.SCHEMES.items():self.assertEqual((ART/(name+'.mmd')).read_text(),s)
  def test_maps_and_cluster_data(self):
   for name in ['survey.geojson','sheets.topojson']:self.assertEqual((ART/name).read_bytes(),(ROOT/'assets'/name).read_bytes())

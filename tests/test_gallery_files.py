@@ -134,7 +134,7 @@ class GalleryFilesTest(unittest.TestCase):
         main = README.read_text(encoding='utf-8')
         block = (SAMPLES / 'native_lab/readme-block.md').read_text(encoding='utf-8')
         self.assertEqual(main.count(block), 1)
-        self.assertEqual(list(fence_languages(block)).count('mermaid'), 13)
+        self.assertEqual(list(fence_languages(block)).count('mermaid'), 17)
         self.assertTrue({'stl', 'geojson', 'topojson'} <= set(fence_languages(block)))
         for path in DOCS:
             text = path.read_text(encoding='utf-8')
@@ -208,3 +208,25 @@ class InteractiveSpaceFilesTest(unittest.TestCase):
         self.assertEqual(stl.count('facet normal'), 192)
         self.assertEqual(stl.count('facet normal'), stl.count('endfacet'))
         self.assertEqual(stl.count('vertex'), 192 * 3)
+
+    def test_toggle_panel_target_switchboard(self):
+        import xml.etree.ElementTree as ET
+        svg = (ROOT / 'assets/toggle-panel.svg').read_text(encoding='utf-8')
+        ET.fromstring(svg)
+        self.assertEqual(svg.count('class="panel"'), 4)
+        self.assertEqual(svg.count('href="#p'), 4)
+        self.assertIn(':target', svg)
+        self.assertIn('begin="play.click"', svg)
+        self.assertIn('<style>', svg)
+
+    def test_poly_frame_spin_flipbook(self):
+        import xml.etree.ElementTree as ET
+        svg = (ROOT / 'assets/poly-frame-spin.svg').read_text(encoding='utf-8')
+        ET.fromstring(svg)
+        self.assertEqual(svg.count('<g opacity="0">'), 16)
+        self.assertEqual(svg.count('<animate'), 16)
+        self.assertIn('#61419A', svg)
+        self.assertIn('#EF6747', svg)
+        for m in re.finditer(r'keyTimes="([^"]+)"', svg):
+            kt = [float(x) for x in m.group(1).split(';')]
+            self.assertTrue(all(b > a for a, b in zip(kt, kt[1:])), kt)

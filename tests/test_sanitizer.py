@@ -108,6 +108,7 @@ class SanitizerTest(unittest.TestCase):
             r'\textcolor', r'\boxed', '#FFD182',
             '①', 'underbrace', '#0D1117', 'Ctrl+A', '&#10;', '@overbaffe1',
             'rowspan', '<q>', 'datetime',
+            'begin{cases', 'begin{aligned', 'fcolorbox',
         ):
             self.assertIn(needle, self.block, needle)
 
@@ -126,6 +127,9 @@ class SanitizerTest(unittest.TestCase):
         self.assertIn('assets/readme-map.svg', self.readme)
         self.assertIn('assets/poly-frame.stl', self.readme)
         self.assertIn('solid frame_poly', self.readme)
+        self.assertIn('assets/toggle-panel.svg', self.readme)
+        self.assertIn('assets/poly-frame-spin.svg', self.readme)
+        self.assertIn('github.com/search', self.readme)
         # The bleed probes must be live markup, not fenced samples: the parser
         # strips fences, so they only count if they survive into `self.live`.
         self.assertIn('<hr width="200%">', self.live)
