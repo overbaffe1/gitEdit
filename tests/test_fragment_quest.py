@@ -64,7 +64,8 @@ class FragmentQuestTest(unittest.TestCase):
   block=(SRC/'readme-block.md').read_bytes();now=(ROOT/'README.md').read_bytes();self.assertEqual(now.count(block),1)
   solid=(ROOT/'atlas/samples/dual_solid/readme-block.md').read_bytes();self.assertEqual(now.count(solid),1)
   scan=(ROOT/'atlas/samples/resize_scan/readme-block.md').read_bytes();self.assertEqual(now.count(scan),1)
-  self.assertEqual(now.replace(scan,b'',1).replace(solid,b'',1).replace(block,b'',1),subprocess.check_output(['git','show',ref+':README.md'],cwd=ROOT));self.assertEqual(subprocess.check_output(['git','diff',ref,'--','.github/workflows'],cwd=ROOT),b'')
+  sanit=(ROOT/'atlas/samples/sanitizer/readme-block.md').read_bytes();self.assertEqual(now.count(sanit),1)
+  self.assertEqual(now.replace(scan,b'',1).replace(solid,b'',1).replace(block,b'',1).replace(sanit,b'',1),subprocess.check_output(['git','show',ref+':README.md'],cwd=ROOT));self.assertEqual(subprocess.check_output(['git','diff',ref,'--','.github/workflows'],cwd=ROOT),b'')
  def test_generator_deterministic_readme_not_edited(self):
   files=[PLAY,ART/'graph.json',ART/'play.txt',ART/'manifest.json',SRC/'readme-block.md',ROOT/'README.md'];before={p:p.read_bytes() for p in files}
   subprocess.run([sys.executable,str(SRC/'generate.py')],check=True,cwd=ROOT);self.assertEqual(before,{p:p.read_bytes() for p in files})

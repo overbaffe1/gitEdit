@@ -50,7 +50,8 @@ class BrowserDeskTest(unittest.TestCase):
   quest=(ROOT/'atlas/samples/fragment_quest/readme-block.md').read_bytes();self.assertEqual(now.count(quest),1)
   solid=(ROOT/'atlas/samples/dual_solid/readme-block.md').read_bytes();self.assertEqual(now.count(solid),1)
   scan=(ROOT/'atlas/samples/resize_scan/readme-block.md').read_bytes();self.assertEqual(now.count(scan),1)
-  self.assertEqual(now.replace(scan,b'',1).replace(solid,b'',1).replace(quest,b'',1).replace(panel,b'',1).replace(switch,b'',1).replace(later,b'',1).replace(b,b'',1),old)
+  sanit=(ROOT/'atlas/samples/sanitizer/readme-block.md').read_bytes();self.assertEqual(now.count(sanit),1)
+  self.assertEqual(now.replace(scan,b'',1).replace(solid,b'',1).replace(quest,b'',1).replace(panel,b'',1).replace(switch,b'',1).replace(later,b'',1).replace(sanit,b'',1).replace(b,b'',1),old)
   self.assertLess(now.index(b),now.index(b'<!-- github-controls:start -->'))
  def test_primary_sources_and_honest_boundaries(self):
   records=json.loads((SRC/'sources.json').read_text());self.assertEqual(len(records),6)
