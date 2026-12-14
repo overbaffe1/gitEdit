@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img">
+<title>Панель переключателей: четыре вкладки — Карта, Схемы, Модель, Цвет. Клик по вкладке меняет экран через :target без JavaScript. В README это превью: открыта первая вкладка.</title>
+<rect width="720" height="450" rx="20" fill="#211B32"/>
+
+<g id="p1" class="panel">
+  <text class="ptitle" x="64" y="126">Карта README</text>
+  <text class="pbody" x="64" y="152">Двенадцать островов-разделов; клик по острову</text>
+  <text class="pbody" x="64" y="174">в открытом файле ведёт прямо в раздел README.</text>
+  <rect x="70" y="210" width="150" height="86" rx="18" fill="#2E2749" stroke="#61419A" stroke-width="1.6"/>
+  <rect x="250" y="238" width="120" height="66" rx="16" fill="#2E2749" stroke="#61419A" stroke-width="1.6"/>
+  <rect x="410" y="204" width="170" height="98" rx="20" fill="#2E2749" stroke="#61419A" stroke-width="1.6"/>
+  <circle cx="96" cy="234" r="5" fill="#A0E8C9">
+    <animate attributeName="r" values="4;8;4" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text class="pnote" x="70" y="330">вы здесь — пульс на острове «Настоящий интерактив»</text>
+</g>
+
+<g id="p2" class="panel">
+  <text class="ptitle" x="64" y="126">Схемы Mermaid</text>
+  <text class="pbody" x="64" y="152">Семнадцать живых блоков: от flowchart и pie</text>
+  <text class="pbody" x="64" y="174">до sankey, kanban и packet — их рисует GitHub.</text>
+  <rect x="70" y="230" width="130" height="52" rx="8" fill="#2E2749" stroke="#ADF2CB" stroke-width="1.6"/>
+  <text class="pmini" x="135" y="261" text-anchor="middle">данные</text>
+  <path d="M210 256 L262 256" stroke="#FFD182" stroke-width="2"/>
+  <polygon points="262,250 274,256 262,262" fill="#FFD182"/>
+  <rect x="284" y="230" width="130" height="52" rx="8" fill="#2E2749" stroke="#ADF2CB" stroke-width="1.6"/>
+  <text class="pmini" x="349" y="261" text-anchor="middle">Mermaid</text>
+  <path d="M424 256 L476 256" stroke="#FFD182" stroke-width="2"/>
+  <polygon points="476,250 488,256 476,262" fill="#FFD182"/>
+  <rect x="498" y="230" width="130" height="52" rx="8" fill="#2E2749" stroke="#ADF2CB" stroke-width="1.6"/>
+  <text class="pmini" x="563" y="261" text-anchor="middle">github.com</text>
+  <text class="pnote" x="70" y="330">кликов нет — схема сама рисуется при открытии страницы</text>
+</g>
+
+<g id="p3" class="panel">
+  <text class="ptitle" x="64" y="126">Каркас многогранника</text>
+  <text class="pbody" x="64" y="152">STL-каркас куба и октаэдра: двадцать четыре ребра-</text>
+  <text class="pbody" x="64" y="174">балки, 192 треугольника — крутится внизу в разделе §9.</text>
+  <polygon points="180,212 244,248 244,320 180,356 116,320 116,248" fill="none" stroke="#61419A" stroke-width="2.4"/>
+  <path d="M180 212 L180 284 M180 284 L244 320 M180 284 L116 320" fill="none" stroke="#61419A" stroke-width="2.4"/>
+  <polygon points="400,224 452,284 400,344 348,284" fill="none" stroke="#EF6747" stroke-width="2.4"/>
+  <path d="M348 284 L452 284 M400 224 L400 344" fill="none" stroke="#EF6747" stroke-width="2.4"/>
+  <text class="pnote" x="70" y="390">живое вращение — нативный STL-просмотрщик github.com</text>
+</g>
+
+<g id="p4" class="panel">
+  <text class="ptitle" x="64" y="126">Палитра стенда</text>
+  <text class="pbody" x="64" y="152">Шесть красок Картотеки; цвет в математике живёт</text>
+  <text class="pbody" x="64" y="174">в формулах, а не в CSS — CSS санитайзер снимает.</text>
+  <rect x="70" y="220" width="104" height="56" rx="8" fill="#EF6747"/>
+  <rect x="194" y="220" width="104" height="56" rx="8" fill="#61419A"/>
+  <rect x="318" y="220" width="104" height="56" rx="8" fill="#18654E"/>
+  <rect x="442" y="220" width="104" height="56" rx="8" fill="#FFD182"/>
+  <rect x="566" y="220" width="84" height="56" rx="8" fill="#D5BAFF"/>
+  <text class="phex" x="122" y="300" text-anchor="middle">#EF6747</text>
+  <text class="phex" x="246" y="300" text-anchor="middle">#61419A</text>
+  <text class="phex" x="370" y="300" text-anchor="middle">#18654E</text>
+  <text class="phex" x="494" y="300" text-anchor="middle">#FFD182</text>
+  <text class="phex" x="608" y="300" text-anchor="middle">#D5BAFF</text>
+  <text class="pnote" x="70" y="344">та же палитра, что в разделе «Цветной текст»</text>
+</g>
+
+<g class="tabs">
+  <a href="#p1"><rect id="t1" class="tab" x="40" y="28" width="140" height="40" rx="10"/><text class="tab-label" x="110" y="53" text-anchor="middle">Карта</text></a>
+  <a href="#p2"><rect id="t2" class="tab" x="192" y="28" width="140" height="40" rx="10"/><text class="tab-label" x="262" y="53" text-anchor="middle">Схемы</text></a>
+  <a href="#p3"><rect id="t3" class="tab" x="344" y="28" width="140" height="40" rx="10"/><text class="tab-label" x="414" y="53" text-anchor="middle">Модель</text></a>
+  <a href="#p4"><rect id="t4" class="tab" x="496" y="28" width="140" height="40" rx="10"/><text class="tab-label" x="566" y="53" text-anchor="middle">Цвет</text></a>
+</g>
+
+<g class="controls">
+  <circle cx="52" cy="418" r="6" fill="#A0E8C9">
+    <animate attributeName="opacity" values="1;.15;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text class="pnote" x="68" y="422">пульс крутится и в превью</text>
+  <g id="play">
+    <rect x="430" y="400" width="176" height="36" rx="9" fill="#2E2749" stroke="#FFD182" stroke-width="1.6"/>
+    <text class="tab-label" x="518" y="423" text-anchor="middle">▶ клик — по кругу</text>
+  </g>
+  <g>
+    <circle cx="654" cy="418" r="7" fill="#EF6747">
+      <animateTransform attributeName="transform" type="rotate" from="0 630 418" to="360 630 418" dur="1.6s" begin="play.click" repeatCount="1" fill="freeze"/>
+    </circle>
+    <circle cx="630" cy="418" r="2.5" fill="#FFD182"/>
+  </g>
+</g>
+
+<style>
+.panel { display:none; }
+#p1 { display:block; }
+#p2:target, #p3:target, #p4:target { display:block; }
+#p2:target ~ #p1, #p3:target ~ #p1, #p4:target ~ #p1 { display:none; }
+.tab { fill:#2E2749; stroke:#61419A; stroke-width:1.6; cursor:pointer; transition:fill .15s ease; }
+.tabs a:hover .tab { fill:#61419A; }
+#t1 { fill:#61419A; stroke:#FFD182; }
+#p2:target ~ .tabs #t1, #p3:target ~ .tabs #t1, #p4:target ~ .tabs #t1 { fill:#2E2749; stroke:#61419A; }
+#p2:target ~ .tabs #t2, #p3:target ~ .tabs #t3, #p4:target ~ .tabs #t4 { fill:#61419A; stroke:#FFD182; }
+#play { cursor:pointer; }
+#play:hover rect { fill:#61419A; }
+text { font-family:ui-monospace, 'JetBrains Mono', monospace; pointer-events:none; }
+.ptitle { fill:#FFD182; font-size:16px; font-weight:700; }
+.pbody { fill:#ADF2CB; font-size:13px; }
+.pnote { fill:#D5BAFF; font-size:11px; }
+.pmini { fill:#F6F3FF; font-size:12px; }
+.phex { fill:#F6F3FF; font-size:11px; }
+.tab-label { fill:#F6F3FF; font-size:13px; font-weight:700; }
+</style>
+</svg>

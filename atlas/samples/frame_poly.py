@@ -67,7 +67,7 @@ def beam(p, q, r=EDGE_R):
     return out
 
 
-def model():
+def edges():
     s = 1.0
     corners = [(x, y, z) for x in (-s, s) for y in (-s, s) for z in (-s, s)]
     cube_edges = []
@@ -83,10 +83,63 @@ def model():
         for b in octa[i + 1:]
         if sum(x * y for x, y in zip(a, b)) == 0
     ]
+    return cube_edges, octa_edges
+
+
+def model():
+    cube_edges, octa_edges = edges()
     tris = []
     for p, q in cube_edges + octa_edges:
         tris.extend(beam(p, q))
     return tris
+
+
+def spin_svg(frames=16, dur=4.8, size=320):
+    """SMIL-flipbook:16 кадров ортографической проекции, крутится в <img>."""
+    import math
+    cube, octa = edges()
+    cx = cy = size / 2
+    scale = size / 3.4
+    tilt = math.radians(18)
+    cos_p, sin_p = math.cos(tilt), math.sin(tilt)
+
+    def proj(v, th):
+        x, y, z = v
+        x1 = x * math.cos(th) + z * math.sin(th)
+        z1 = -x * math.sin(th) + z * math.cos(th)
+        y2 = y * cos_p - z1 * sin_p
+        return cx + x1 * scale, cy - y2 * scale
+
+    def path(es, th, color, w):
+        d = []
+        for p, q in es:
+            (x1, y1), (x2, y2) = proj(p, th), proj(q, th)
+            d.append(f"M{x1:.1f},{y1:.1f}L{x2:.1f},{y2:.1f}")
+        return (f'<path d="{" ".join(d)}" fill="none" stroke="{color}" '
+                f'stroke-width="{w}" stroke-linecap="round"/>')
+
+    groups = []
+    for k in range(frames):
+        th = k * math.tau / frames
+        body = path(cube, th, "#61419A", 2.4) + path(octa, th, "#EF6747", 2.4)
+        t1 = (k + 1) / frames
+        if k == 0:
+            anim = (f'<animate attributeName="opacity" calcMode="discrete" '
+                    f'values="1;1;0" keyTimes="0;{t1:.4f};1" dur="{dur}s" '
+                    f'repeatCount="indefinite"/>')
+        else:
+            t0 = k / frames
+            anim = (f'<animate attributeName="opacity" calcMode="discrete" '
+                    f'values="0;1;0" keyTimes="0;{t0:.4f};{t1:.4f}" dur="{dur}s" '
+                    f'repeatCount="indefinite"/>')
+        groups.append(f'<g opacity="0">{anim}{body}</g>')
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
+        f'viewBox="0 0 {size} {size}" role="img">\n'
+        f'<title>Каркас куба и октаэдра вращается:16 кадров проекции, SMIL-анимация в превью.</title>\n'
+        f'<rect width="{size}" height="{size}" rx="16" fill="#FFF1D9"/>\n'
+        + "\n".join(groups) + "\n</svg>\n"
+    )
 
 
 def fmt(x):
@@ -108,6 +161,9 @@ def main():
     out = ASSETS / "poly-frame.stl"
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"written {out} {out.stat().st_size} bytes, {len(tris)} facets")
+    spin = ASSETS / "poly-frame-spin.svg"
+    spin.write_text(spin_svg(), encoding="utf-8")
+    print(f"written {spin} {spin.stat().st_size} bytes")
 
 
 if __name__ == "__main__":
