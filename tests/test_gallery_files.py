@@ -111,7 +111,11 @@ class GalleryFilesTest(unittest.TestCase):
                 u = urlsplit(href)
                 with self.subTest(page=path.name, href=href):
                     if not u.netloc and not u.scheme:
-                        self.assertFalse(u.fragment)
+                        if u.fragment:
+                            # The sanitizer hall is the one sanctioned in-page jump:
+                            # it must target our own authored anchor in the same file.
+                            self.assertRegex(u.fragment, r'^gitedit-[a-z0-9-]+$')
+                            self.assertIn(f'<a id="{u.fragment}"></a>', text)
                         if 'assets' in Path(u.path).parts:
                             # GitHub resolves a leading slash from the repository root.
                             base = ROOT if u.path.startswith('/') else path.parent

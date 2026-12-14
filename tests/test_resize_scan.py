@@ -56,7 +56,9 @@ class ResizeScanTest(unittest.TestCase):
  def test_entire_previous_readme_and_workflow_unchanged(self):
   ref=json.loads((SRC/'config.json').read_text())['base_commit']
   if subprocess.run(['git','cat-file','-e',ref],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode:self.skipTest('Fetch pinned base '+ref)
-  now=(ROOT/'README.md').read_bytes();b=(SRC/'readme-block.md').read_bytes();self.assertEqual(now.count(b),1);self.assertEqual(now.replace(b,b'',1),subprocess.check_output(['git','show',ref+':README.md'],cwd=ROOT));self.assertEqual(subprocess.check_output(['git','diff',ref,'--','.github/workflows'],cwd=ROOT),b'')
+  now=(ROOT/'README.md').read_bytes();b=(SRC/'readme-block.md').read_bytes();self.assertEqual(now.count(b),1)
+  sanit=(ROOT/'atlas/samples/sanitizer/readme-block.md').read_bytes();self.assertEqual(now.count(sanit),1)
+  self.assertEqual(now.replace(b,b'',1).replace(sanit,b'',1),subprocess.check_output(['git','show',ref+':README.md'],cwd=ROOT));self.assertEqual(subprocess.check_output(['git','diff',ref,'--','.github/workflows'],cwd=ROOT),b'')
  def test_regeneration_deterministic_and_root_readme_readonly(self):
   files=[*ART.iterdir(),SRC/'readme-block.md',ROOT/'README.md'];before={p:p.read_bytes() for p in files};subprocess.run([sys.executable,str(SRC/'generate.py')],check=True,cwd=ROOT);self.assertEqual(before,{p:p.read_bytes() for p in files})
  def test_browser_check_and_documented_limits(self):

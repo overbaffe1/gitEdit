@@ -53,7 +53,8 @@ class ExclusivePanelTest(unittest.TestCase):
   quest=(ROOT/'atlas/samples/fragment_quest/readme-block.md').read_bytes();self.assertEqual(now.count(quest),1)
   solid=(ROOT/'atlas/samples/dual_solid/readme-block.md').read_bytes();self.assertEqual(now.count(solid),1)
   scan=(ROOT/'atlas/samples/resize_scan/readme-block.md').read_bytes();self.assertEqual(now.count(scan),1)
-  self.assertEqual(now.replace(scan,b'',1).replace(solid,b'',1).replace(quest,b'',1).replace(block,b'',1),subprocess.check_output(['git','show',ref+':README.md'],cwd=ROOT))
+  sanit=(ROOT/'atlas/samples/sanitizer/readme-block.md').read_bytes();self.assertEqual(now.count(sanit),1)
+  self.assertEqual(now.replace(scan,b'',1).replace(solid,b'',1).replace(quest,b'',1).replace(block,b'',1).replace(sanit,b'',1),subprocess.check_output(['git','show',ref+':README.md'],cwd=ROOT))
   self.assertEqual(subprocess.check_output(['git','diff',ref,'--','.github/workflows'],cwd=ROOT),b'')
  def test_regeneration_does_not_edit_readme_or_existing_media(self):
   files=[SRC/'readme-block.md',ART/'manifest.json',ART/'panel.txt',ROOT/'README.md',ROOT/'assets/motion-formats/cube.gif',ROOT/'assets/motion-formats/poster.png'];before={p:p.read_bytes() for p in files}
