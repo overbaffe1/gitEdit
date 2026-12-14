@@ -106,6 +106,7 @@ class SanitizerTest(unittest.TestCase):
             'ничего не вышло за край', 'Primer', 'atlas/surfaces.md',
             '<audio>', '<map>', 'autoplay',
             r'\textcolor', r'\boxed', '#FFD182',
+            '①', 'underbrace', '#0D1117', 'Ctrl+A', '&#10;', '@overbaffe1',
         ):
             self.assertIn(needle, self.block, needle)
 
@@ -120,6 +121,7 @@ class SanitizerTest(unittest.TestCase):
         self.assertIn('accesskey=', self.readme)
         self.assertIn('#:~:text=', self.readme)
         self.assertIn('ctrlf-секрет', self.readme)
+        self.assertIn('assets/qr-gitedit.svg', self.readme)
         # The bleed probes must be live markup, not fenced samples: the parser
         # strips fences, so they only count if they survive into `self.live`.
         self.assertIn('<hr width="200%">', self.live)
