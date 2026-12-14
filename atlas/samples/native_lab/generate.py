@@ -97,12 +97,96 @@ def main():
 GitHub умеет показывать не только Markdown: [reStructuredText](assets/native-lab/notes.rst) · [AsciiDoc](assets/native-lab/notes.adoc) · [Org](assets/native-lab/notes.org). Это **другие разметки документа**, не три новых интерактивных движка. [Узнать версию Mermaid отдельным файлом](assets/native-lab/version.mmd).
 
 '''
- sec9=('###9. Поверни каркас — второй объект в том же просмотрщике\n\n'
+ sec9=('### 9. Поверни каркас — второй объект в том же просмотрщике\n\n'
  '[Каркас куба и октаэдра](assets/poly-frame.stl): 24 рёбра-балки, 192 треугольника, два вложенных многогранника. '
  'Тот же нативный 3D-просмотрщик, что в разделе 1: тяни мышью, приближай колесом, переключай **Wireframe** — в каркасном режиме видна структура обоих каркасов.\n\n'
  +fence('stl',(ROOT/'assets/poly-frame.stl').read_text())
  +'[Тот же файл отдельно](assets/poly-frame.stl), если блок не загрузился. Геометрия демонстрационная: пересекающиеся балки не готовы к 3D-печати. Генератор: [frame_poly.py](atlas/samples/frame_poly.py).\n\n')
- b=b.replace(END,extra+sec9+END)
+ sec10=('### 10. Ещё восемь типов схем — тот же Mermaid\n\n'
+ 'В разделе4 — пять базовых типов; GitHub рисует любой тип, который тянет его версия Mermaid. Ниже восемь: хронология, таймлайн, карта-разум, путь читателя, связи, квадрант, столбцы и доска. Если какой-то блок на github.com отрисуется ошибкой — версия GitHub отстаёт от синтаксиса, скажи, заменю на рабочий.\n\n'
+ +fence('mermaid','''gantt
+  title Хронология стенда
+  dateFormat YYYY-MM-DD
+  section Разметка
+  Пробные блоки :done, a1, 2026-12-01, 4d
+  Цвет и браузер :done, a2, 2026-12-10, 4d
+  section Интерактив
+  Карта и каркас :done, a3, 2026-12-14, 1d
+  Новые типы схем :active, a4, 2026-12-14, 2d
+  Следующая находка :crit, a5, 2026-12-16, 3d
+''')
+ +fence('mermaid','''timeline
+  title Жизнь стенда
+  Проба : Первые блоки : Бейджи и цвет
+  2026-12-14 : Карты и каркасы : Восемь новых схем
+''')
+ +fence('mermaid','''mindmap
+  root((README))
+    Нативные просмотрщики
+      STL
+      GeoJSON
+      TopoJSON
+    Схемы Mermaid
+      flowchart
+      gantt
+      mindmap
+    Браузерные ходы
+      Ctrl+F
+      Alt+K
+''')
+ +fence('mermaid','''journey
+  title Путь читателя
+  section Первое знакомство
+    Увидел карту:5: Читатель
+    Навёл на остров:4: Читатель
+  section Глубже
+    Покрутил каркас:4: Читатель
+    Нажал Ctrl+A:5: Читатель
+''')
+ +fence('mermaid','''er
+  README ||--o{ Section : содержит
+  Section ||--o{ Example : показывает
+  Example ||--o{ Test : проверяет
+''')
+ +fence('mermaid','''quadrantChart
+  title Где живёт интерактив
+  x-axis Низкая нативность --> Высокая нативность
+  y-axis Дёшево сделать --> Дорого сделать
+  quadrant-1 Выгодно
+  quadrant-2 Любимое
+  quadrant-3 Мимо кассы
+  quadrant-4 Перебор
+  STL-просмотрщик: [0.9, 0.6]
+  Карта-README: [0.85, 0.5]
+  Цвет-в-математике: [0.7, 0.25]
+  QR-код: [0.6, 0.15]
+''')
+ +fence('mermaid','''xychart-beta
+  title Провалы по прогонам
+  x-axis [первая-проба, повтор, стабильно]
+  y-axis "провалы"0 --> 2
+  bar [2, 0, 0]
+''')
+ +fence('mermaid','''kanban
+  Готово [Карта README, STL-каркас, QR]
+  В работе [Новые-типы-схем]
+  Бэклог [Следующая-находка]
+''')
+ +'Схемы рисует GitHub на своей стороне: это код, который Mermaid превращает в картинку при просмотре, а не картинка, вставленная в README.\n\n')
+ arch={'type':'FeatureCollection','features':[
+ {'type':'Feature','properties':{'title':'Цветной текст','fill':'#EF6747'},'geometry':{'type':'Polygon','coordinates':[[[-19.22,64.36],[-19.15,64.38],[-19.09,64.36],[-19.08,64.32],[-19.14,64.29],[-19.21,64.31],[-19.22,64.36]]]}},
+ {'type':'Feature','properties':{'title':'Формула-чертёж','fill':'#61419A'},'geometry':{'type':'Polygon','coordinates':[[[-19.02,64.35],[-18.97,64.36],[-18.93,64.34],[-18.95,64.31],[-19.00,64.30],[-19.03,64.32],[-19.02,64.35]]]}},
+ {'type':'Feature','properties':{'title':'Квест с лагуной','fill':'#18654E'},'geometry':{'type':'Polygon','coordinates':[[[-19.19,64.24],[-19.12,64.26],[-19.06,64.24],[-19.05,64.20],[-19.11,64.18],[-19.18,64.19],[-19.19,64.24]],[[-19.14,64.23],[-19.13,64.20],[-19.09,64.20],[-19.08,64.22],[-19.11,64.24],[-19.14,64.23]]]}},
+ {'type':'Feature','properties':{'title':'Наведение','fill':'#D5BAFF'},'geometry':{'type':'Polygon','coordinates':[[[-19.27,64.27],[-19.22,64.29],[-19.18,64.27],[-19.20,64.24],[-19.25,64.24],[-19.27,64.26],[-19.27,64.27]]]}},
+ {'type':'Feature','properties':{'title':'Границы','fill':'#FFD182'},'geometry':{'type':'Polygon','coordinates':[[[-18.90,64.28],[-18.85,64.29],[-18.82,64.27],[-18.84,64.25],[-18.89,64.25],[-18.90,64.28]]]}},
+ {'type':'Feature','properties':{'title':'Отсканируй: QR'},'geometry':{'type':'Point','coordinates':[-19.05,64.30]}},
+ {'type':'Feature','properties':{'title':'Три хода','stroke':'#61419A'},'geometry':{'type':'LineString','coordinates':[[-19.20,64.33],[-19.15,64.335],[-19.10,64.33],[-19.05,64.325],[-19.00,64.32]]}}]}
+ (OUT/'archipelago.geojson').write_text(json.dumps(arch,ensure_ascii=False,separators=(',',':'))+'\n')
+ sec11=('### 11. Архипелаг полигонов — клик по острову\n\n'
+ 'Пять островов-полигонов, один — с лагуной: внутреннее кольцо вырезает дыру в полигоне. Плюс точка и маршрут-ломаная. Цвета заданы свойством `fill` в самих данных, не CSS.\n\n'
+ +fence('geojson',(OUT/'archipelago.geojson').read_text())
+ +'Наведи и кликни: окно с названием открывает сам просмотрщик GitHub — та же нативная карта, что в разделе2. Координаты учебные, те же условные широты. [Тот же файл отдельным GeoJSON](assets/native-lab/archipelago.geojson).\n\n')
+ b=b.replace(END,extra+sec9+sec10+sec11+END)
  (HERE/'readme-block.md').write_text(b)
  features=[{'type':'Feature','properties':{'id':j*40+i+1,'note':'synthetic grid; not a real address'},'geometry':{'type':'Point','coordinates':[4.8+i*.001,52.3+j*.001]}} for j in range(20) for i in range(40)]
  (OUT/'clusters.geojson').write_text(json.dumps({'type':'FeatureCollection','features':features},ensure_ascii=False,separators=(',',':'))+'\n')

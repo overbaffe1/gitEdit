@@ -134,7 +134,7 @@ class GalleryFilesTest(unittest.TestCase):
         main = README.read_text(encoding='utf-8')
         block = (SAMPLES / 'native_lab/readme-block.md').read_text(encoding='utf-8')
         self.assertEqual(main.count(block), 1)
-        self.assertEqual(list(fence_languages(block)).count('mermaid'), 5)
+        self.assertEqual(list(fence_languages(block)).count('mermaid'), 13)
         self.assertTrue({'stl', 'geojson', 'topojson'} <= set(fence_languages(block)))
         for path in DOCS:
             text = path.read_text(encoding='utf-8')

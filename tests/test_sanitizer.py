@@ -107,6 +107,7 @@ class SanitizerTest(unittest.TestCase):
             '<audio>', '<map>', 'autoplay',
             r'\textcolor', r'\boxed', '#FFD182',
             '①', 'underbrace', '#0D1117', 'Ctrl+A', '&#10;', '@overbaffe1',
+            'rowspan', '<q>', 'datetime',
         ):
             self.assertIn(needle, self.block, needle)
 
