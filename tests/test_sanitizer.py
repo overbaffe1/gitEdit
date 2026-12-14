@@ -102,8 +102,13 @@ class SanitizerTest(unittest.TestCase):
             'clear="all"', 'noshade', '<picture>', 'gitedit-sanitizer-demo',
             'marquee', '<center>', '<font color>', '<abbr title>', 'bgcolor',
             '==так==', 'loading="lazy"', '#gh-dark-mode-only', 'Markdown API',
+            '<hr width="200%">', 'width="1200"', 'github-markdown-css',
         ):
             self.assertIn(needle, self.block, needle)
+        # The bleed probes must be live markup, not fenced samples: the parser
+        # strips fences, so they only count if they survive into `self.live`.
+        self.assertIn('<hr width="200%">', self.live)
+        self.assertIn('<video controls width="1200"', self.live)
         # Every dollar sign must pair as math, or prose downstream turns into formulas.
         self.assertEqual(self.readme.count('$') % 2, 0)
 
