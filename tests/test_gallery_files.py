@@ -123,7 +123,10 @@ class GalleryFilesTest(unittest.TestCase):
                     elif u.netloc == 'github.com' and u.path.startswith('/overbaffe1/gitEdit') and (
                         u.path.rstrip('/') == '/overbaffe1/gitEdit' or u.path.lower().endswith('.md')
                     ):
-                        self.assertFalse(u.fragment)
+                        # `:~:text=` is a text fragment — a browser search
+                        # directive, not a reference to a heading or an id.
+                        if not u.fragment.startswith(':~:text='):
+                            self.assertFalse(u.fragment)
 
     def test_legacy_diagrams_stay_images_native_lab_is_explicit(self):
         # The user explicitly requested real native GitHub renderers. Permit them

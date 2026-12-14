@@ -105,8 +105,21 @@ class SanitizerTest(unittest.TestCase):
             '<hr width="200%">', 'width="1200"', 'github-markdown-css',
             'ничего не вышло за край', 'Primer', 'atlas/surfaces.md',
             '<audio>', '<map>', 'autoplay',
+            r'\textcolor', r'\boxed', '#FFD182',
         ):
             self.assertIn(needle, self.block, needle)
+
+    def test_browser_delegated_interactivity_and_details_balance(self):
+        # Outside the hall sample: keyboard, find-in-page and text fragments.
+        stripped = live(self.readme)
+        self.assertEqual(
+            len(re.findall(r'<details[ >]', stripped)),
+            stripped.count('</details>'),
+            'каждый details обязан быть закрыт — иначе спрячется остаток README',
+        )
+        self.assertIn('accesskey=', self.readme)
+        self.assertIn('#:~:text=', self.readme)
+        self.assertIn('ctrlf-секрет', self.readme)
         # The bleed probes must be live markup, not fenced samples: the parser
         # strips fences, so they only count if they survive into `self.live`.
         self.assertIn('<hr width="200%">', self.live)
