@@ -101,6 +101,12 @@ $$\frac{4}{\pi}\left(\sin x+\frac{1}{3}\sin 3x+\frac{1}{5}\sin 5x+\cdots+\frac{1
 | `style=` и `class=` | удалены |
 | `<script>`, `<iframe>`, `<style>` | не удалены, а экранированы в видимый текст |
 | `#gh-dark-mode-only` | устарел — тема картинки только через `<picture>` |
+| `<audio>` | тег удалён — звука в README нет |
+| `<progress>` / `<meter>` | удалены — нативных полосок нет |
+| `<map>` / `<area>` | удалены — `usemap` остаётся на картинке без карты |
+| `<button>` / `<select>` / `<dialog>` | удалены — форм и кнопок нет |
+| `autoplay`, `loop`, `poster` у видео | атрибуты сняты — живы `controls` и `muted` |
+| `<textarea>` | не удалён, а экранирован в видимый текст |
 
 ### Границы
 
