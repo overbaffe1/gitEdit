@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" role="img">
+<title>Столбцы прогона тестов 14 декабря 2026: всего 248, ошибки окружения 31, пропуски 29, провалов 0. В открытом файле подписи всплывают при наведении на столбец.</title>
+<rect width="680" height="300" rx="12" fill="#020617"/>
+<text x="24" y="32" font-family="JetBrains Mono, monospace" font-size="13" fill="#94a3b8">Прогон 14.12.2026 · наведи на столбец</text>
+<g font-family="JetBrains Mono, monospace">
+  <g class="b">
+    <rect x="80" y="60" width="70" height="180" rx="4" fill="#EF6747"/>
+    <text class="lbl" x="115" y="52" text-anchor="middle" font-size="12" fill="#FFF1D9">всего — 248</text>
+    <text x="115" y="262" text-anchor="middle" font-size="11" fill="#64748b">тесты</text>
+    <title>Всего тестов: 248</title>
+  </g>
+  <g class="b">
+    <rect x="230" y="217" width="70" height="23" rx="4" fill="#61419A"/>
+    <text class="lbl" x="265" y="209" text-anchor="middle" font-size="12" fill="#FFF1D9">ошибки — 31</text>
+    <text x="265" y="262" text-anchor="middle" font-size="11" fill="#64748b">окружение</text>
+    <title>Ошибки окружения: 31</title>
+  </g>
+  <g class="b">
+    <rect x="380" y="219" width="70" height="21" rx="4" fill="#18654E"/>
+    <text class="lbl" x="415" y="211" text-anchor="middle" font-size="12" fill="#FFF1D9">пропуски — 29</text>
+    <text x="415" y="262" text-anchor="middle" font-size="11" fill="#64748b">skip</text>
+    <title>Пропущено: 29</title>
+  </g>
+  <g class="b">
+    <rect x="530" y="238" width="70" height="2" rx="1" fill="#FFF1D9"/>
+    <text class="lbl" x="565" y="230" text-anchor="middle" font-size="12" fill="#FFF1D9">провалов — 0</text>
+    <text x="565" y="262" text-anchor="middle" font-size="11" fill="#64748b">fail</text>
+    <title>Провалов: 0 — база честная</title>
+  </g>
+</g>
+<text x="24" y="288" font-family="JetBrains Mono, monospace" font-size="11" fill="#475569">данные реального прогона python3 -m unittest discover -s tests</text>
+<style>
+.b{cursor:help}
+.lbl{opacity:0;transition:opacity .15s ease}
+.b:hover .lbl{opacity:1}
+</style>
+</svg>
