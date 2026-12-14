@@ -170,3 +170,41 @@ class GalleryFilesTest(unittest.TestCase):
                 self.assertTrue((assets / f'{plate}.svg').is_file())
             for f in assets.iterdir():
                 self.assertEqual(f.read_bytes(), (ART / f.name).read_bytes(), f.name)
+
+
+class InteractiveSpaceFilesTest(unittest.TestCase):
+    """Карта README и STL-каркас: свои пространства интерактива."""
+
+    @staticmethod
+    def _slug(heading):
+        import unicodedata
+        h = heading.strip().lower()
+        h = ''.join(ch for ch in h if unicodedata.category(ch)[0] in ('L', 'N') or ch in '-_ ')
+        return h.replace(' ', '-')
+
+    def test_readme_map_is_live_svg(self):
+        import xml.etree.ElementTree as ET
+        svg = (ROOT / 'assets/readme-map.svg').read_text(encoding='utf-8')
+        ET.fromstring(svg)
+        self.assertEqual(svg.count('class="isle"'), 12)
+        self.assertEqual(svg.count('gitEdit#'), 12)
+        self.assertIn(':hover', svg)
+        self.assertIn('<animate', svg)
+        self.assertIn('target="_top"', svg)
+
+    def test_map_slugs_match_headings(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        heads = {self._slug(m.group(2)) for m in re.finditer(r'^(#{2,4}) (.+)$', readme, re.M)}
+        svg = (ROOT / 'assets/readme-map.svg').read_text(encoding='utf-8')
+        slugs = re.findall(r'gitEdit#([^" ]+)', svg)
+        self.assertEqual(len(slugs), 12)
+        for s in slugs:
+            self.assertIn(s, heads, f'остров ведёт на несуществующий слаг: {s}')
+
+    def test_poly_frame_stl_is_valid_ascii(self):
+        stl = (ROOT / 'assets/poly-frame.stl').read_text(encoding='utf-8')
+        self.assertTrue(stl.startswith('solid frame_poly'))
+        self.assertTrue(stl.rstrip().endswith('endsolid frame_poly'))
+        self.assertEqual(stl.count('facet normal'), 192)
+        self.assertEqual(stl.count('facet normal'), stl.count('endfacet'))
+        self.assertEqual(stl.count('vertex'), 192 * 3)

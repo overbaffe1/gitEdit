@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" role="img">
+<title>Карта README: двенадцать островов-разделов. Наведение подсвечивает остров и показывает подпись, клик ведёт в раздел. В README это превью без наведения.</title>
+<rect width="920" height="560" fill="#211B32"/>
+<g fill="#61419A" opacity="0.35">
+  <circle cx="335" cy="70" r="1.6"/><circle cx="605" cy="205" r="1.6"/><circle cx="330" cy="325" r="1.6"/>
+  <circle cx="530" cy="445" r="1.6"/><circle cx="890" cy="350" r="1.6"/><circle cx="25" cy="250" r="1.6"/>
+  <circle cx="455" cy="545" r="1.6"/><circle cx="890" cy="120" r="1.6"/><circle cx="345" cy="545" r="1.6"/>
+  <circle cx="25" cy="470" r="1.6"/><circle cx="600" cy="70" r="1.6"/><circle cx="895" cy="480" r="1.6"/>
+</g>
+<path d="M40,74 Q120,66 200,74 T360,74 T520,74 T680,74 T840,74" fill="none" stroke="#61419A" stroke-width="1.4" stroke-dasharray="8 6" opacity="0.55">
+  <animate attributeName="stroke-dashoffset" values="0;-28" dur="2.2s" repeatCount="indefinite"/>
+</path>
+<text x="40" y="42" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="19" font-weight="700" fill="#FFD182">КАРТА README</text>
+<text x="40" y="60" font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" fill="#ADF2CB">наведи — подсветится; открой файл целиком — клик ведёт в раздел</text>
+<g transform="translate(842,46)">
+  <circle r="23" fill="#2E2749" stroke="#61419A" stroke-width="1.5"/>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="48s" repeatCount="indefinite"/>
+    <path d="M0,-15 L4.5,0 L0,15 L-4.5,0 Z" fill="#FFD182"/>
+    <path d="M-15,0 L0,3 L15,0 L0,-3 Z" fill="#61419A"/>
+  </g>
+  <text x="0" y="-28" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#ADF2CB">С</text>
+</g>
+
+<a href="https://github.com/overbaffe1/gitEdit#настоящий-интерактив-клик-наведение-и-честные-стены" target="_top">
+<g class="isle">
+  <path d="M58,92 L150,86 L240,90 L310,96 L316,140 L312,182 L230,188 L140,184 L52,180 L44,136 Z"/>
+  <text class="name" x="180" y="136" text-anchor="middle">Настоящий интерактив</text>
+  <text class="tag" x="180" y="156" text-anchor="middle">клик, наведение, честные стены</text>
+</g>
+</a>
+<circle cx="72" cy="104" r="5" fill="#A0E8C9">
+  <animate attributeName="r" values="4;9;4" dur="2s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="1;0.15;1" dur="2s" repeatCount="indefinite"/>
+</circle>
+<text x="86" y="108" font-family="ui-monospace, monospace" font-size="9" fill="#A0E8C9">вы здесь</text>
+
+<a href="https://github.com/overbaffe1/gitEdit#цветной-текст--палитра-плашки-и-рамки-через-математику" target="_top">
+<g class="isle">
+  <path d="M356,92 L440,86 L530,90 L584,98 L588,140 L582,184 L500,190 L410,186 L346,180 L344,134 Z"/>
+  <text class="name" x="466" y="134" text-anchor="middle">Цветной текст</text>
+  <text class="tag" x="466" y="154" text-anchor="middle">палитра, плашки, рамки</text>
+</g>
+</a>
+
+<a href="https://github.com/overbaffe1/gitEdit#формула-чертёж-подписи-стрелки-матрица" target="_top">
+<g class="isle">
+  <path d="M626,92 L710,86 L800,90 L864,98 L868,142 L860,184 L780,190 L690,186 L618,180 L616,134 Z"/>
+  <text class="name" x="742" y="134" text-anchor="middle">Формула-чертёж</text>
+  <text class="tag" x="742" y="154" text-anchor="middle">подписи, стрелки, матрица</text>
+</g>
+</a>
+
+<a href="https://github.com/overbaffe1/gitEdit#три-хода-которые-делает-сам-браузер" target="_top">
+<g class="isle">
+  <path d="M56,214 L140,208 L220,212 L294,218 L298,260 L292,304 L210,310 L130,306 L50,300 L46,256 Z"/>
+  <text class="name" x="172" y="256" text-anchor="middle">Три хода браузера</text>
+  <text class="tag" x="172" y="276" text-anchor="middle">Ctrl+F, Alt+K, выделение</text>
+</g>
+</a>
+
+<a href="https://github.com/overbaffe1/gitEdit#1-поверни-объект--настоящий-stl" target="_top">
+<g class="isle">
+  <path d="M336,214 L420,208 L510,212 L574,218 L578,260 L570,304 L490,310 L400,306 L328,300 L326,256 Z"/>
+  <text class="name" x="452" y="252" text-anchor="middle">Поверни объект</text>
+  <text class="tag" x="452" y="272" text-anchor="middle">нативный STL-просмотрщик</text>
+</g>
+</a>
+
+<a href="https://github.com/overbaffe1/gitEdit#2-подвигай-карту--geojson-прямо-здесь" target="_top">
+<g class="isle">
+  <path d="M616,214 L700,208 L790,212 L864,218 L868,260 L860,304 L780,310 L690,306 L608,300 L606,256 Z"/>
+  <text class="name" x="738" y="252" text-anchor="middle">Подвигай карту</text>
+  <text class="tag" x="738" y="272" text-anchor="middle">GeoJSON: масштаб и перетаскивание</text>
+</g>
+</a>
+
+<a href="https://github.com/overbaffe1/gitEdit#отсканируй-интерактив-вне-экрана" target="_top">
+<g class="isle">
+  <path d="M56,334 L130,328 L200,332 L254,338 L258,378 L250,424 L180,430 L110,426 L48,420 L44,374 Z"/>
+  <text class="name" x="150" y="374" text-anchor="middle">Отсканируй</text>
+  <text class="tag" x="150" y="394" text-anchor="middle">QR уводит в физический мир</text>
+</g>
+</a>
+
+<a href="https://github.com/overbaffe1/gitEdit#наведение-живёт-только-в-открытом-файле" target="_top">
+<g class="isle">
+  <path d="M296,334 L380,328 L460,332 L514,338 L518,380 L510,424 L430,430 L350,426 L286,420 L284,374 Z"/>
+  <text class="name" x="400" y="374" text-anchor="middle">Наведение</text>
+  <text class="tag" x="400" y="394" text-anchor="middle">живёт только в открытом файле</text>
+</g>
+</a>
+
+<a href="https://github.com/overbaffe1/gitEdit#4-схемы-строит-github-а-не-экспортёр-png" target="_top">
+<g class="isle">
+  <path d="M556,334 L640,328 L730,332 L864,338 L868,380 L860,424 L770,430 L660,426 L548,420 L546,374 Z"/>
+  <text class="name" x="706" y="374" text-anchor="middle">Схемы Mermaid</text>
+  <text class="tag" x="706" y="394" text-anchor="middle">строятся из текста, не из PNG</text>
+</g>
+</a>
+
+<a href="https://github.com/overbaffe1/gitEdit#что-санитайзер-съел--список-мифов" target="_top">
+<g class="isle">
+  <path d="M56,454 L140,448 L220,452 L294,458 L298,496 L292,528 L210,534 L130,530 L50,524 L46,492 Z"/>
+  <text class="name" x="172" y="490" text-anchor="middle">Мифы санитария</text>
+  <text class="tag" x="172" y="510" text-anchor="middle">что показал прогон API</text>
+</g>
+</a>
+
+<a href="https://github.com/overbaffe1/gitEdit#квест-в-одном-markdown-ссылки-открывают-скрытые-сцены" target="_top">
+<g class="isle">
+  <path d="M336,454 L420,448 L510,452 L574,458 L578,496 L570,528 L490,534 L400,530 L328,524 L326,492 Z"/>
+  <text class="name" x="452" y="490" text-anchor="middle">Квест в Markdown</text>
+  <text class="tag" x="452" y="510" text-anchor="middle">ссылки открывают скрытые сцены</text>
+</g>
+</a>
+
+<a href="https://github.com/overbaffe1/gitEdit#границы" target="_top">
+<g class="isle">
+  <path d="M616,454 L700,448 L790,452 L864,458 L868,496 L860,528 L780,534 L690,530 L608,524 L606,492 Z"/>
+  <text class="name" x="738" y="490" text-anchor="middle">Границы</text>
+  <text class="tag" x="738" y="510" text-anchor="middle">честные ограничения</text>
+</g>
+</a>
+
+<g stroke="#FFD182" stroke-width="1" fill="none" opacity="0.7">
+  <line x1="40" y1="547" x2="140" y2="547"/>
+  <line x1="40" y1="543" x2="40" y2="551"/>
+  <line x1="140" y1="543" x2="140" y2="551"/>
+</g>
+<text x="150" y="551" font-family="ui-monospace, monospace" font-size="9" fill="#D5BAFF">масштаб: весь README</text>
+
+<style>
+.isle path { fill:#2E2749; stroke:#61419A; stroke-width:1.6; transition:fill .15s ease, stroke .15s ease; }
+.isle { cursor:pointer; }
+.isle:hover path { fill:#61419A; stroke:#FFD182; }
+text { font-family:ui-monospace, 'JetBrains Mono', monospace; pointer-events:none; }
+.name { fill:#F6F3FF; font-size:13px; font-weight:700; }
+.tag { fill:#D5BAFF; font-size:10px; opacity:0; transition:opacity .15s ease; }
+.isle:hover .tag { opacity:1; }
+.isle:hover .name { fill:#FFF1D9; }
+</style>
+</svg>

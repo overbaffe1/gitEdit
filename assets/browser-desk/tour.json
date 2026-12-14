@@ -4,7 +4,7 @@
     "symbol": "mesh",
     "label": "Геометрия вращаемого STL",
     "commit": "fa5c788fcb2acffe988eb821642a6e8033fd366d",
-    "sha256": "cc9500b53500cdf121ab7fe961c862f6f400bce92c04320fdcafe991b2a033fb",
+    "sha256": "202d3844cb2309d923aca1dffb427baed33183e56c33eb4545efc9f8b083f1f8",
     "start": 45,
     "end": 59,
     "direct_calls_in_same_file": [
