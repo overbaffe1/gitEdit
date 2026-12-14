@@ -122,6 +122,9 @@ class SanitizerTest(unittest.TestCase):
         self.assertIn('#:~:text=', self.readme)
         self.assertIn('ctrlf-секрет', self.readme)
         self.assertIn('assets/qr-gitedit.svg', self.readme)
+        self.assertIn('assets/readme-map.svg', self.readme)
+        self.assertIn('assets/poly-frame.stl', self.readme)
+        self.assertIn('solid frame_poly', self.readme)
         # The bleed probes must be live markup, not fenced samples: the parser
         # strips fences, so they only count if they survive into `self.live`.
         self.assertIn('<hr width="200%">', self.live)

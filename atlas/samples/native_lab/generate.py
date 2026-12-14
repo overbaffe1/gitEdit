@@ -97,7 +97,12 @@ def main():
 GitHub умеет показывать не только Markdown: [reStructuredText](assets/native-lab/notes.rst) · [AsciiDoc](assets/native-lab/notes.adoc) · [Org](assets/native-lab/notes.org). Это **другие разметки документа**, не три новых интерактивных движка. [Узнать версию Mermaid отдельным файлом](assets/native-lab/version.mmd).
 
 '''
- b=b.replace(END,extra+END)
+ sec9=('###9. Поверни каркас — второй объект в том же просмотрщике\n\n'
+ '[Каркас куба и октаэдра](assets/poly-frame.stl): 24 рёбра-балки, 192 треугольника, два вложенных многогранника. '
+ 'Тот же нативный 3D-просмотрщик, что в разделе 1: тяни мышью, приближай колесом, переключай **Wireframe** — в каркасном режиме видна структура обоих каркасов.\n\n'
+ +fence('stl',(ROOT/'assets/poly-frame.stl').read_text())
+ +'[Тот же файл отдельно](assets/poly-frame.stl), если блок не загрузился. Геометрия демонстрационная: пересекающиеся балки не готовы к 3D-печати. Генератор: [frame_poly.py](atlas/samples/frame_poly.py).\n\n')
+ b=b.replace(END,extra+sec9+END)
  (HERE/'readme-block.md').write_text(b)
  features=[{'type':'Feature','properties':{'id':j*40+i+1,'note':'synthetic grid; not a real address'},'geometry':{'type':'Point','coordinates':[4.8+i*.001,52.3+j*.001]}} for j in range(20) for i in range(40)]
  (OUT/'clusters.geojson').write_text(json.dumps({'type':'FeatureCollection','features':features},ensure_ascii=False,separators=(',',':'))+'\n')
