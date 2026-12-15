@@ -3151,7 +3151,7 @@ QR-код ведёт на этот же репозиторий — нарисо�
 
 `<audio>` санитайзер вырезает целиком — в ответе API от тега не остаётся ничего. Обход: звуковой файл лежит внутри `<video controls>` — тег проходит, плеер настоящий: play, перемотка, громкость. Окно дорожки пустое: кадров нет, играет только звук. Сам трек синтезирован скриптом [mouse_score.py](atlas/samples/mouse_score.py) — четырнадцать щелчков мыши, два двойных и один «зажатый»:
 
-<video controls width="480" height="72" src="assets/mouse-clicks.wav"></video>
+<video controls width="480" height="72" src="https://raw.githubusercontent.com/overbaffe1/gitEdit/main/assets/mouse-clicks.wav"></video>
 
 ### Наведение живёт только в открытом файле
 
