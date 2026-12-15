@@ -219,6 +219,14 @@ class InteractiveSpaceFilesTest(unittest.TestCase):
         self.assertIn('begin="play.click"', svg)
         self.assertIn('<style>', svg)
 
+    def test_pull_request_hovercard_is_claimed_narrowly(self):
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        section = readme.split('### Карточка по наведению — без клика', 1)[1].split('\n### ', 1)[0]
+        self.assertIn('pull/87', section)
+        self.assertIn('data-hovercard-url="/overbaffe1/gitEdit/pull/87/hovercard"', section)
+        self.assertIn('не обещаю такое же поведение', section)
+        self.assertNotIn('@overbaffe1', section)
+
     def test_poly_frame_spin_flipbook(self):
         import xml.etree.ElementTree as ET
         svg = (ROOT / 'assets/poly-frame-spin.svg').read_text(encoding='utf-8')

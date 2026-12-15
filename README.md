@@ -3143,6 +3143,10 @@ QR-код ведёт на этот же репозиторий — нарисо�
 
 Ссылки уводят в поиск по репозиторию: [все STL-файлы](https://github.com/search?q=repo%3Aoverbaffe1%2FgitEdit+extension%3Astl&type=code), [упоминания underbrace](https://github.com/search?q=repo%3Aoverbaffe1%2FgitEdit+underbrace&type=code), [маркеры simplestyle](https://github.com/search?q=repo%3Aoverbaffe1%2FgitEdit+marker-color&type=code), [горячая клавиша accesskey](https://github.com/search?q=repo%3Aoverbaffe1%2FgitEdit+accesskey&type=code). Поиск кода на GitHub просит войти в аккаунт — это его ограничение, не README. Настоящие формы-песочницы с полями GitHub уже живут в разделе «Пульт GitHub» — там же видно, как они устроены.
 
+### Карточка по наведению — без клика
+
+Наведи мышь на [PR #87](https://github.com/overbaffe1/gitEdit/pull/87) — GitHub поднимет над ссылкой карточку с названием и статусом. Клик не нужен, адрес не меняется: в живом HTML этой ссылки GitHub добавляет `data-hovercard-url="/overbaffe1/gitEdit/pull/87/hovercard"`, а карточку показывает сам интерфейс. Это карточка именно pull request: не обещаю такое же поведение у обычных ссылок или упоминаний. Ссылки на отдельные коммиты такого файла не получают — там наведение оставит просто подсветку.
+
 ### Наведение живёт только в открытом файле
 
 Закон браузера: SVG внутри `<img>` рисуется в режиме secure static mode — у внутреннего документа нет указателя, поэтому `:hover` внутри него не срабатывает никогда (анимации при этом разрешены — поэтому бегущая строка едет). README-превью ниже статичны всегда. Тот же файл, открытый напрямую, — полноценный документ, и там наведение работает:
