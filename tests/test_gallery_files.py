@@ -219,21 +219,13 @@ class InteractiveSpaceFilesTest(unittest.TestCase):
         self.assertIn('begin="play.click"', svg)
         self.assertIn('<style>', svg)
 
-    def test_mouse_click_track_and_hovercards(self):
-        import wave
-        w = wave.open(str(ROOT / 'assets/mouse-clicks.wav'), 'rb')
-        try:
-            self.assertEqual(w.getnchannels(), 1)
-            self.assertEqual(w.getframerate(), 22050)
-            self.assertGreater(w.getnframes() / w.getframerate(), 5.0)
-        finally:
-            w.close()
+    def test_pull_request_hovercard_is_claimed_narrowly(self):
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-        self.assertIn('assets/mouse-clicks.wav', readme)
-        self.assertIn('data-hovercard-url', readme)
-        self.assertIn('@overbaffe1', readme)
-        # настоящего аудио-тега нет — только упоминание в обратке; звук живёт в video
-        self.assertNotIn('<audio controls', readme)
+        section = readme.split('### Карточка по наведению — без клика', 1)[1].split('\n### ', 1)[0]
+        self.assertIn('pull/87', section)
+        self.assertIn('data-hovercard-url="/overbaffe1/gitEdit/pull/87/hovercard"', section)
+        self.assertIn('не обещаю такое же поведение', section)
+        self.assertNotIn('@overbaffe1', section)
 
     def test_poly_frame_spin_flipbook(self):
         import xml.etree.ElementTree as ET
