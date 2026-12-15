@@ -130,6 +130,8 @@ class SanitizerTest(unittest.TestCase):
         self.assertIn('assets/toggle-panel.svg', self.readme)
         self.assertIn('assets/poly-frame-spin.svg', self.readme)
         self.assertIn('github.com/search', self.readme)
+        self.assertIn('assets/mouse-clicks.wav', self.readme)
+        self.assertIn('data-hovercard-url', self.readme)
         # The bleed probes must be live markup, not fenced samples: the parser
         # strips fences, so they only count if they survive into `self.live`.
         self.assertIn('<hr width="200%">', self.live)
